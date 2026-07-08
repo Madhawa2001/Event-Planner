@@ -52,6 +52,10 @@ Current tests cover:
 - participants can view event settings
 - only hosts/co-hosts can update event settings
 - non-participants cannot view event settings
+- host/co-host announcement creation
+- participant announcement viewing and sorting
+- guest/non-participant announcement access rules
+- event settings blocking new announcement creation
 
 ## Notes
 
