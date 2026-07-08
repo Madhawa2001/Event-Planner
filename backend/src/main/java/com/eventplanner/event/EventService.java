@@ -1,0 +1,126 @@
+package com.eventplanner.event;
+
+import com.eventplanner.common.api.ForbiddenException;
+import com.eventplanner.common.api.NotFoundException;
+import com.eventplanner.event.dto.CreateEventRequest;
+import com.eventplanner.event.dto.UpdateEventRequest;
+import com.eventplanner.participant.EventParticipantService;
+import com.eventplanner.user.User;
+import com.eventplanner.user.UserService;
+import java.util.List;
+import java.util.UUID;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class EventService {
+
+    private final EventRepository eventRepository;
+    private final UserService userService;
+    private final EventParticipantService eventParticipantService;
+
+    public EventService(
+            EventRepository eventRepository,
+            UserService userService,
+            EventParticipantService eventParticipantService
+    ) {
+        this.eventRepository = eventRepository;
+        this.userService = userService;
+        this.eventParticipantService = eventParticipantService;
+    }
+
+    @Transactional
+    public Event createEvent(String firebaseUid, CreateEventRequest request) {
+        User host = userService.getRequiredUser(firebaseUid);
+        Event event = new Event(
+                host,
+                request.title(),
+                request.type(),
+                request.description(),
+                request.startTime(),
+                request.endTime(),
+                request.locationName(),
+                request.latitude(),
+                request.longitude(),
+                request.coverImageUrl(),
+                request.visibility() == null ? EventVisibility.INVITE_ONLY : request.visibility()
+        );
+
+        Event savedEvent = eventRepository.save(event);
+        eventParticipantService.createHostParticipant(savedEvent, host);
+        return savedEvent;
+    }
+
+    @Transactional(readOnly = true)
+    public Event getEventForHost(UUID eventId, String firebaseUid) {
+        User user = userService.getRequiredUser(firebaseUid);
+        Event event = getRequiredEvent(eventId);
+        requireHost(event, user);
+        return event;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Event> listMyEvents(String firebaseUid) {
+        User user = userService.getRequiredUser(firebaseUid);
+        return eventRepository.findByHost_IdOrderByStartTimeAsc(user.getId());
+    }
+
+    @Transactional
+    public Event updateEvent(UUID eventId, String firebaseUid, UpdateEventRequest request) {
+        User user = userService.getRequiredUser(firebaseUid);
+        Event event = getRequiredEvent(eventId);
+        requireHost(event, user);
+
+        if (request.title() != null) {
+            event.setTitle(request.title());
+        }
+        if (request.type() != null) {
+            event.setType(request.type());
+        }
+        if (request.description() != null) {
+            event.setDescription(request.description());
+        }
+        if (request.startTime() != null) {
+            event.setStartTime(request.startTime());
+        }
+        if (request.endTime() != null) {
+            event.setEndTime(request.endTime());
+        }
+        if (request.locationName() != null) {
+            event.setLocationName(request.locationName());
+        }
+        if (request.latitude() != null) {
+            event.setLatitude(request.latitude());
+        }
+        if (request.longitude() != null) {
+            event.setLongitude(request.longitude());
+        }
+        if (request.coverImageUrl() != null) {
+            event.setCoverImageUrl(request.coverImageUrl());
+        }
+        if (request.visibility() != null) {
+            event.setVisibility(request.visibility());
+        }
+
+        return event;
+    }
+
+    @Transactional
+    public void deleteEvent(UUID eventId, String firebaseUid) {
+        User user = userService.getRequiredUser(firebaseUid);
+        Event event = getRequiredEvent(eventId);
+        requireHost(event, user);
+        eventRepository.delete(event);
+    }
+
+    private Event getRequiredEvent(UUID eventId) {
+        return eventRepository.findById(eventId)
+                .orElseThrow(() -> new NotFoundException("Event not found"));
+    }
+
+    private void requireHost(Event event, User user) {
+        if (!event.getHost().getId().equals(user.getId())) {
+            throw new ForbiddenException("Only the event host can manage this event");
+        }
+    }
+}
