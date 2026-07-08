@@ -43,6 +43,11 @@ Current tests cover:
 - duplicate join returns `alreadyJoined=true`
 - expired invite rejection
 - max-used invite rejection
+- host creates, updates, deletes agenda items
+- guest views agenda
+- guest cannot create, update, or delete agenda items
+- non-participant cannot view agenda
+- agenda list sorting by start time, then sort order
 
 ## Notes
 
