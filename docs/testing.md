@@ -56,6 +56,9 @@ Current tests cover:
 - participant announcement viewing and sorting
 - guest/non-participant announcement access rules
 - event settings blocking new announcement creation
+- RSVP create/update behavior
+- host-only RSVP list and summary access
+- RSVP settings rules for disabling RSVP, plus-ones, and meal preferences
 
 ## Notes
 

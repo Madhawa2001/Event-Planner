@@ -10,6 +10,8 @@ public interface EventParticipantRepository extends JpaRepository<EventParticipa
 
     Optional<EventParticipant> findByEvent_IdAndUser_Id(UUID eventId, UUID userId);
 
+    long countByEvent_Id(UUID eventId);
+
     @EntityGraph(attributePaths = {"event", "event.host"})
     List<EventParticipant> findByUser_IdOrderByEvent_StartTimeAsc(UUID userId);
 }
