@@ -43,7 +43,7 @@ public class EventController {
             @AuthenticationPrincipal CurrentUserPrincipal principal,
             @PathVariable UUID eventId
     ) {
-        return EventResponse.from(eventService.getEventForHost(eventId, principal.getUsername()));
+        return EventResponse.from(eventService.getEventForParticipant(eventId, principal.getUsername()));
     }
 
     @GetMapping("/my")

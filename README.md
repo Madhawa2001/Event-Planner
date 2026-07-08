@@ -57,6 +57,20 @@ Health check:
 GET http://localhost:8080/api/health
 ```
 
+## Tests
+
+Backend tests are documented in:
+
+```text
+docs/testing.md
+```
+
+Run them from `backend/`:
+
+```powershell
+.\mvnw.cmd test
+```
+
 ## App Boundaries
 
 The backend owns data, authorization, and business rules. Mobile and web use the same REST API. The `shared/` folder is only for shared contracts or generated files, not app-specific business logic.
