@@ -4,6 +4,7 @@ import com.eventplanner.common.api.ForbiddenException;
 import com.eventplanner.common.api.NotFoundException;
 import com.eventplanner.event.dto.CreateEventRequest;
 import com.eventplanner.event.dto.UpdateEventRequest;
+import com.eventplanner.eventsettings.EventSettingsService;
 import com.eventplanner.participant.EventAccessService;
 import com.eventplanner.participant.EventParticipantService;
 import com.eventplanner.user.User;
@@ -20,17 +21,20 @@ public class EventService {
     private final UserService userService;
     private final EventParticipantService eventParticipantService;
     private final EventAccessService eventAccessService;
+    private final EventSettingsService eventSettingsService;
 
     public EventService(
             EventRepository eventRepository,
             UserService userService,
             EventParticipantService eventParticipantService,
-            EventAccessService eventAccessService
+            EventAccessService eventAccessService,
+            EventSettingsService eventSettingsService
     ) {
         this.eventRepository = eventRepository;
         this.userService = userService;
         this.eventParticipantService = eventParticipantService;
         this.eventAccessService = eventAccessService;
+        this.eventSettingsService = eventSettingsService;
     }
 
     @Transactional
@@ -47,11 +51,12 @@ public class EventService {
                 request.latitude(),
                 request.longitude(),
                 request.coverImageUrl(),
-                request.visibility() == null ? EventVisibility.INVITE_ONLY : request.visibility()
+                request.visibility() == null ? EventVisibility.PRIVATE_INVITE_ONLY : request.visibility()
         );
 
         Event savedEvent = eventRepository.save(event);
         eventParticipantService.createHostParticipant(savedEvent, host);
+        eventSettingsService.createDefaultSettings(savedEvent);
         return savedEvent;
     }
 

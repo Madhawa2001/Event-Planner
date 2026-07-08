@@ -43,7 +43,7 @@ class InvitationFlowIntegrationTest {
                           "title": "Integration Test Event",
                           "type": "PARTY",
                           "startTime": "2026-08-03T12:00:00Z",
-                          "visibility": "INVITE_ONLY"
+                          "visibility": "PRIVATE_INVITE_ONLY"
                         }
                         """,
                 201
@@ -163,7 +163,7 @@ class InvitationFlowIntegrationTest {
                           "title": "%s",
                           "type": "PARTY",
                           "startTime": "2026-08-03T12:00:00Z",
-                          "visibility": "INVITE_ONLY"
+                          "visibility": "PRIVATE_INVITE_ONLY"
                         }
                         """.formatted(title),
                 201

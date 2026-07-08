@@ -48,6 +48,10 @@ Current tests cover:
 - guest cannot create, update, or delete agenda items
 - non-participant cannot view agenda
 - agenda list sorting by start time, then sort order
+- event creation creates event settings presets
+- participants can view event settings
+- only hosts/co-hosts can update event settings
+- non-participants cannot view event settings
 
 ## Notes
 
