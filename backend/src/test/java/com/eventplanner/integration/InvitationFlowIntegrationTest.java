@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -85,11 +86,88 @@ class InvitationFlowIntegrationTest {
                 .andExpect(jsonPath("$.alreadyJoined").value(true));
     }
 
+    @Test
+    void expiredInvitationCannotBeJoined() throws Exception {
+        String hostToken = "expired-host-user";
+        String guestToken = "expired-guest-user";
+        syncUser(hostToken);
+        syncUser(guestToken);
+
+        JsonNode event = createEvent(hostToken, "Expired Invite Event");
+        JsonNode invitation = postJson(
+                "/api/events/" + event.get("id").asText() + "/invitations",
+                hostToken,
+                """
+                        {
+                          "inviteType": "GENERAL",
+                          "expiresAt": "%s"
+                        }
+                        """.formatted(Instant.now().minusSeconds(60)),
+                201
+        );
+
+        mockMvc.perform(post("/api/invitations/{inviteCode}/join", invitation.get("inviteCode").asText())
+                        .header("Authorization", bearer(guestToken)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Invitation has expired"));
+    }
+
+    @Test
+    void maxUsedInvitationCannotBeJoinedByAnotherGuest() throws Exception {
+        String hostToken = "max-used-host-user";
+        String firstGuestToken = "max-used-first-guest-user";
+        String secondGuestToken = "max-used-second-guest-user";
+        syncUser(hostToken);
+        syncUser(firstGuestToken);
+        syncUser(secondGuestToken);
+
+        JsonNode event = createEvent(hostToken, "Max Used Invite Event");
+        JsonNode invitation = postJson(
+                "/api/events/" + event.get("id").asText() + "/invitations",
+                hostToken,
+                """
+                        {
+                          "inviteType": "GENERAL",
+                          "maxUses": 1
+                        }
+                        """,
+                201
+        );
+
+        String inviteCode = invitation.get("inviteCode").asText();
+
+        mockMvc.perform(post("/api/invitations/{inviteCode}/join", inviteCode)
+                        .header("Authorization", bearer(firstGuestToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.alreadyJoined").value(false));
+
+        mockMvc.perform(post("/api/invitations/{inviteCode}/join", inviteCode)
+                        .header("Authorization", bearer(secondGuestToken)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Invitation has reached its maximum uses"));
+    }
+
     private void syncUser(String token) throws Exception {
         mockMvc.perform(post("/api/auth/sync-user")
                         .header("Authorization", bearer(token)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.firebaseUid").value(token));
+    }
+
+    private JsonNode createEvent(String token, String title) throws Exception {
+        return postJson(
+                "/api/events",
+                token,
+                """
+                        {
+                          "title": "%s",
+                          "type": "PARTY",
+                          "startTime": "2026-08-03T12:00:00Z",
+                          "visibility": "INVITE_ONLY"
+                        }
+                        """.formatted(title),
+                201
+        );
     }
 
     private JsonNode postJson(String path, String token, String body, int expectedStatus) throws Exception {
