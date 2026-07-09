@@ -87,23 +87,44 @@ poll/
 - JUnit 5, Spring Boot Test, MockMvc: integration testing.
 - H2: fast test database in PostgreSQL compatibility mode.
 
-## Swagger UI
-
-Run the backend and open:
-
-```text
-http://localhost:8080/swagger-ui.html
-http://localhost:8080/swagger-ui/index.html
-```
-
-If the app is running on another port, replace `8080`.
-
 ## Run Locally
+
+Prerequisites:
+
+- PostgreSQL is running.
+- The local database exists.
+- Local database credentials are provided through environment variables or local defaults.
 
 From `backend/`:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
+```
+
+Default local app URL:
+
+```text
+http://localhost:8080
+```
+
+Health check:
+
+```text
+http://localhost:8080/api/health
+```
+
+If port `8080` is busy, start on another port:
+
+```powershell
+$env:SERVER_PORT = "8081"
+.\mvnw.cmd spring-boot:run
+```
+
+Then use:
+
+```text
+http://localhost:8081
+http://localhost:8081/api/health
 ```
 
 Useful environment variables:
@@ -117,6 +138,29 @@ SERVER_PORT
 ```
 
 Do not commit local database passwords.
+
+## API Documentation
+
+Swagger UI is the browser page for exploring and testing APIs:
+
+```text
+http://localhost:8080/swagger-ui.html
+http://localhost:8080/swagger-ui/index.html
+```
+
+OpenAPI JSON is the machine-readable API spec:
+
+```text
+http://localhost:8080/v3/api-docs
+```
+
+If the backend is running on another port, replace `8080`. Example:
+
+```text
+http://localhost:8081/swagger-ui.html
+http://localhost:8081/swagger-ui/index.html
+http://localhost:8081/v3/api-docs
+```
 
 ## Run Tests
 
