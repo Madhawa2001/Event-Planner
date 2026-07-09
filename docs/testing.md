@@ -59,6 +59,19 @@ Current tests cover:
 - RSVP create/update behavior
 - host-only RSVP list and summary access
 - RSVP settings rules for disabling RSVP, plus-ones, and meal preferences
+- media upload URL and completion flow
+- media upload access rules from event settings
+- active media listing and soft-delete behavior
+- media delete permissions for uploaders and hosts/co-hosts
+- device token registration and duplicate reactivation
+- notification fan-out to event participants
+- notification owner read permissions
+- host-only event notification sending
+- participant and host check-in flows
+- check-in settings and permission rules
+- check-in idempotency and summary counts
+- guest group management and visibility rules
+- targeted announcement visibility and notification audience rules
 
 ## Notes
 

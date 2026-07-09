@@ -1,8 +1,10 @@
 package com.eventplanner.announcement.dto;
 
 import com.eventplanner.announcement.AnnouncementPriority;
+import com.eventplanner.announcement.AnnouncementTargetType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.util.UUID;
 
 public record UpdateAnnouncementRequest(
         @Size(max = 200)
@@ -14,6 +16,10 @@ public record UpdateAnnouncementRequest(
 
         AnnouncementPriority priority,
 
-        Boolean pinned
+        Boolean pinned,
+
+        AnnouncementTargetType targetType,
+
+        UUID targetGroupId
 ) {
 }

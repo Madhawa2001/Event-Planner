@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface AnnouncementRepository extends JpaRepository<Announcement, UUID> {
 
-    @EntityGraph(attributePaths = {"event", "event.host", "createdBy"})
+    @EntityGraph(attributePaths = {"event", "event.host", "createdBy", "targetGroup"})
     @Query("""
             select announcement
             from Announcement announcement
@@ -28,6 +28,6 @@ public interface AnnouncementRepository extends JpaRepository<Announcement, UUID
             """)
     List<Announcement> findByEventIdOrdered(@Param("eventId") UUID eventId);
 
-    @EntityGraph(attributePaths = {"event", "event.host", "createdBy"})
+    @EntityGraph(attributePaths = {"event", "event.host", "createdBy", "targetGroup"})
     Optional<Announcement> findWithEventById(UUID id);
 }

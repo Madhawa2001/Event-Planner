@@ -1,6 +1,7 @@
 package com.eventplanner.announcement;
 
 import com.eventplanner.event.Event;
+import com.eventplanner.guestgroup.GuestGroup;
 import com.eventplanner.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -44,6 +45,14 @@ public class Announcement {
     @Column(name = "is_pinned", nullable = false)
     private boolean pinned;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "target_type", nullable = false, length = 30)
+    private AnnouncementTargetType targetType;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "target_group_id")
+    private GuestGroup targetGroup;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -59,7 +68,9 @@ public class Announcement {
             String title,
             String message,
             AnnouncementPriority priority,
-            boolean pinned
+            boolean pinned,
+            AnnouncementTargetType targetType,
+            GuestGroup targetGroup
     ) {
         this.id = UUID.randomUUID();
         this.event = event;
@@ -68,6 +79,8 @@ public class Announcement {
         this.message = message;
         this.priority = priority == null ? AnnouncementPriority.NORMAL : priority;
         this.pinned = pinned;
+        this.targetType = targetType == null ? AnnouncementTargetType.ALL : targetType;
+        this.targetGroup = targetGroup;
     }
 
     @PrePersist
@@ -124,6 +137,22 @@ public class Announcement {
 
     public void setPinned(boolean pinned) {
         this.pinned = pinned;
+    }
+
+    public AnnouncementTargetType getTargetType() {
+        return targetType;
+    }
+
+    public void setTargetType(AnnouncementTargetType targetType) {
+        this.targetType = targetType;
+    }
+
+    public GuestGroup getTargetGroup() {
+        return targetGroup;
+    }
+
+    public void setTargetGroup(GuestGroup targetGroup) {
+        this.targetGroup = targetGroup;
     }
 
     public Instant getCreatedAt() {

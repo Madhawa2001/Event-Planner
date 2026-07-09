@@ -14,4 +14,7 @@ public interface EventParticipantRepository extends JpaRepository<EventParticipa
 
     @EntityGraph(attributePaths = {"event", "event.host"})
     List<EventParticipant> findByUser_IdOrderByEvent_StartTimeAsc(UUID userId);
+
+    @EntityGraph(attributePaths = {"user"})
+    List<EventParticipant> findByEvent_Id(UUID eventId);
 }
