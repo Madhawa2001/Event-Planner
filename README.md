@@ -11,6 +11,7 @@ Event-Planner/
 ├── web/            # Next.js web app for guests and hosts
 ├── shared/         # Shared contracts, docs, generated API clients, assets
 ├── infra/          # Docker, local services, deployment/IaC later
+├── database/       # Database design notes, ERDs, reference SQL, seeds
 ├── docs/           # Product, architecture, API, and database planning
 └── README.md
 ```
@@ -54,6 +55,20 @@ Health check:
 
 ```text
 GET http://localhost:8080/api/health
+```
+
+## Tests
+
+Backend tests are documented in:
+
+```text
+docs/testing.md
+```
+
+Run them from `backend/`:
+
+```powershell
+.\mvnw.cmd test
 ```
 
 ## App Boundaries

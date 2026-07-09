@@ -14,6 +14,7 @@ public record UpdateUserRequest(
         @Size(max = 32)
         String phone,
 
+        @Size(max = 1000)
         String profileImageUrl
 ) {
 }

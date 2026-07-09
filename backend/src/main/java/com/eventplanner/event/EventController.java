@@ -4,6 +4,7 @@ import com.eventplanner.event.dto.CreateEventRequest;
 import com.eventplanner.event.dto.EventResponse;
 import com.eventplanner.event.dto.UpdateEventRequest;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/events")
+@Tag(name = "Events")
 public class EventController {
 
     private final EventService eventService;
@@ -43,7 +45,7 @@ public class EventController {
             @AuthenticationPrincipal CurrentUserPrincipal principal,
             @PathVariable UUID eventId
     ) {
-        return EventResponse.from(eventService.getEventForHost(eventId, principal.getUsername()));
+        return EventResponse.from(eventService.getEventForParticipant(eventId, principal.getUsername()));
     }
 
     @GetMapping("/my")

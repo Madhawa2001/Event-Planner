@@ -5,6 +5,12 @@ public enum EventType {
     BIRTHDAY,
     PARTY,
     CORPORATE,
+    CONFERENCE,
+    WORKSHOP,
     GRADUATION,
+    RELIGIOUS,
+    SPORTS,
+    COMMUNITY,
+    MEETUP,
     CUSTOM
 }
