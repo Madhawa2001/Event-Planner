@@ -3,6 +3,7 @@ package com.eventplanner.dashboard;
 import com.eventplanner.dashboard.dto.EventHomeResponse;
 import com.eventplanner.dashboard.dto.HostDashboardResponse;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.UUID;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/events/{eventId}")
+@Tag(name = "Dashboard")
 public class EventDashboardController {
 
     private final EventDashboardService eventDashboardService;

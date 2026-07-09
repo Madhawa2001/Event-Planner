@@ -1,18 +1,18 @@
 # Backend
 
-Spring Boot REST API for the event platform.
+Spring Boot REST API for the Event Planner platform.
 
 ## Responsibilities
 
-- Authentication verification
+- Authentication verification and user sync
 - User profiles
-- Event management
+- Event management and event settings
 - Invitations and QR join flow
 - Participants and roles
-- Agenda and announcements
-- RSVP
-- Media metadata and pre-signed upload URLs
-- Future voting and leaderboard APIs
+- Agenda, announcements, RSVP, check-in, guest groups, polls
+- Media metadata and local/dev upload URL flow
+- Notifications foundation
+- Dashboard/BFF read endpoints for frontend screens
 
 ## Package Rule
 
@@ -22,37 +22,120 @@ Use feature-based packages, not global `controller/`, `service/`, `repository/`,
 
 ```text
 src/main/java/com/eventplanner/
-├── auth/
-├── security/
-├── user/
-│   ├── User.java
-│   ├── UserRepository.java
-│   ├── UserService.java
-│   ├── UserController.java
-│   └── dto/
-│       ├── UserResponse.java
-│       ├── UpdateUserRequest.java
-│       └── SyncUserRequest.java
-├── event/
-├── invitation/
-├── participant/
-├── agenda/
-├── announcement/
-├── rsvp/
-├── media/
-├── voting/
-├── notification/
-└── common/
+|-- auth/
+|-- security/
+|-- user/
+|   |-- User.java
+|   |-- UserRepository.java
+|   |-- UserService.java
+|   |-- UserController.java
+|   `-- dto/
+|       |-- UserResponse.java
+|       |-- UpdateUserRequest.java
+|       `-- SyncUserRequest.java
+|-- event/
+|-- eventsettings/
+|-- invitation/
+|-- participant/
+|-- agenda/
+|-- announcement/
+|-- rsvp/
+|-- media/
+|-- notification/
+|-- checkin/
+|-- guestgroup/
+|-- poll/
+|-- dashboard/
+|-- common/
+`-- config/
 ```
 
-Example for future modules:
+Example feature shape:
 
 ```text
-event/EventController.java
-event/EventService.java
-event/EventRepository.java
-event/Event.java
-event/dto/EventResponse.java
+poll/
+|-- Poll.java
+|-- PollRepository.java
+|-- PollService.java
+|-- PollController.java
+|-- PollStatus.java
+`-- dto/
+    |-- CreatePollRequest.java
+    |-- UpdatePollRequest.java
+    `-- PollResponse.java
 ```
 
-Keep this as a modular monolith first. Split services only after the product has real usage pressure.
+## File Roles
+
+- `Controller`: receives HTTP requests and returns DTOs.
+- `Service`: business rules and transaction boundary.
+- `Repository`: database access through Spring Data JPA.
+- `Entity`: database table mapping.
+- `DTO`: API request/response object. Controllers should not expose entities directly.
+- `Enum`: fixed allowed values such as roles, statuses, and types.
+
+## Important Dependencies
+
+- Spring Boot Web: REST controllers and JSON APIs.
+- Spring Security: stateless API security.
+- Spring Data JPA: repository/database access.
+- PostgreSQL Driver: local and production PostgreSQL connection.
+- Flyway: versioned database migrations.
+- Bean Validation: DTO validation with annotations such as `@NotBlank`, `@NotNull`, `@Size`, and `@Min`.
+- Firebase Admin SDK: future real Firebase token verification.
+- springdoc-openapi: OpenAPI spec and Swagger UI.
+- JUnit 5, Spring Boot Test, MockMvc: integration testing.
+- H2: fast test database in PostgreSQL compatibility mode.
+
+## Swagger UI
+
+Run the backend and open:
+
+```text
+http://localhost:8080/swagger-ui.html
+http://localhost:8080/swagger-ui/index.html
+```
+
+If the app is running on another port, replace `8080`.
+
+## Run Locally
+
+From `backend/`:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Useful environment variables:
+
+```text
+DATABASE_URL
+DATABASE_USERNAME
+DATABASE_PASSWORD
+FIREBASE_AUTH_ENABLED
+SERVER_PORT
+```
+
+Do not commit local database passwords.
+
+## Run Tests
+
+From `backend/`:
+
+```powershell
+.\mvnw.cmd test
+```
+
+The integration tests use H2 and test migrations from:
+
+```text
+src/test/resources/db/test-migration/
+```
+
+Production PostgreSQL migrations live in:
+
+```text
+src/main/resources/db/migration/
+```
+
+Keep this backend as a modular monolith first. Split services only after the product has real usage pressure.

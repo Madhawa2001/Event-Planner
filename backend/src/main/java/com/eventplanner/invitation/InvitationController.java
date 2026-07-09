@@ -4,6 +4,7 @@ import com.eventplanner.invitation.dto.CreateInvitationRequest;
 import com.eventplanner.invitation.dto.InvitationResponse;
 import com.eventplanner.invitation.dto.JoinEventResponse;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Invitations")
 public class InvitationController {
 
     private final InvitationService invitationService;

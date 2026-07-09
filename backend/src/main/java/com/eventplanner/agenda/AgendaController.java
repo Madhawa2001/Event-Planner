@@ -4,6 +4,7 @@ import com.eventplanner.agenda.dto.AgendaItemResponse;
 import com.eventplanner.agenda.dto.CreateAgendaItemRequest;
 import com.eventplanner.agenda.dto.UpdateAgendaItemRequest;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Agenda")
 public class AgendaController {
 
     private final AgendaService agendaService;

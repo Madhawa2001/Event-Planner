@@ -4,6 +4,7 @@ import com.eventplanner.announcement.dto.AnnouncementResponse;
 import com.eventplanner.announcement.dto.CreateAnnouncementRequest;
 import com.eventplanner.announcement.dto.UpdateAnnouncementRequest;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Announcements")
 public class AnnouncementController {
 
     private final AnnouncementService announcementService;

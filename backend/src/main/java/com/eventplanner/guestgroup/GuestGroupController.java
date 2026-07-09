@@ -6,6 +6,7 @@ import com.eventplanner.guestgroup.dto.GuestGroupMemberResponse;
 import com.eventplanner.guestgroup.dto.GuestGroupResponse;
 import com.eventplanner.guestgroup.dto.UpdateGuestGroupRequest;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Guest Groups")
 public class GuestGroupController {
 
     private final GuestGroupService guestGroupService;

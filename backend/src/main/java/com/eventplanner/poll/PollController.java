@@ -6,6 +6,7 @@ import com.eventplanner.poll.dto.PollResultsResponse;
 import com.eventplanner.poll.dto.UpdatePollRequest;
 import com.eventplanner.poll.dto.VotePollRequest;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Polls")
 public class PollController {
 
     private final PollService pollService;

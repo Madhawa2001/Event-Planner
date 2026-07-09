@@ -4,6 +4,7 @@ import com.eventplanner.rsvp.dto.CreateOrUpdateRsvpRequest;
 import com.eventplanner.rsvp.dto.EventRsvpSummaryResponse;
 import com.eventplanner.rsvp.dto.RsvpResponse;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/events/{eventId}")
+@Tag(name = "RSVP")
 public class RsvpController {
 
     private final RsvpService rsvpService;

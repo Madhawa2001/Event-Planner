@@ -4,6 +4,7 @@ import com.eventplanner.checkin.dto.CheckInRequest;
 import com.eventplanner.checkin.dto.CheckInResponse;
 import com.eventplanner.checkin.dto.EventCheckInSummaryResponse;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/events/{eventId}")
+@Tag(name = "Check-in")
 public class CheckInController {
 
     private final CheckInService checkInService;

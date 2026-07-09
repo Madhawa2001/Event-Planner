@@ -5,6 +5,7 @@ import com.eventplanner.media.dto.CreateMediaUploadRequest;
 import com.eventplanner.media.dto.MediaResponse;
 import com.eventplanner.media.dto.MediaUploadUrlResponse;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Media")
 public class MediaController {
 
     private final MediaService mediaService;

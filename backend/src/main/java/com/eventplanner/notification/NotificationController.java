@@ -5,6 +5,7 @@ import com.eventplanner.notification.dto.NotificationResponse;
 import com.eventplanner.notification.dto.RegisterDeviceTokenRequest;
 import com.eventplanner.notification.dto.SendEventNotificationRequest;
 import com.eventplanner.security.CurrentUserPrincipal;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Notifications")
 public class NotificationController {
 
     private final NotificationService notificationService;
