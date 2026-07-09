@@ -72,6 +72,12 @@ Current tests cover:
 - check-in idempotency and summary counts
 - guest group management and visibility rules
 - targeted announcement visibility and notification audience rules
+- poll creation access and event-setting rules
+- participant/non-participant poll voting rules
+- single-choice vote replacement and multiple-choice voting
+- closed poll voting rejection and poll result counts
+- event home dashboard/BFF participant summary
+- host dashboard/BFF summary and host-only access rules
 
 ## Notes
 
